@@ -8,7 +8,7 @@ export default function Header() {
           <a href="/" className="mr-6 flex items-center space-x-2">
             <PackageCheck className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline sm:inline-block">
-              PackWise Planner
+              PackExpert
             </span>
           </a>
         </div>
