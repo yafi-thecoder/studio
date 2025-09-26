@@ -1,4 +1,4 @@
-import { BrainCircuit } from 'lucide-react';
+import { Luggage } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 
 export default function Header() {
@@ -7,7 +7,7 @@ export default function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center">
         <div className="mr-4 flex">
           <a href="/" className="mr-6 flex items-center space-x-2">
-            <BrainCircuit className="h-6 w-6 text-primary" />
+            <Luggage className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline sm:inline-block">
               PackExpert
             </span>
