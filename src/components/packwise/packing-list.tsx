@@ -18,9 +18,10 @@ type PackingListProps = {
   packingList: PackingList | null;
   setPackingList: React.Dispatch<React.SetStateAction<PackingList | null>>;
   isLoading: boolean;
+  destination: string;
 };
 
-export default function PackingList({ packingList, setPackingList, isLoading }: PackingListProps) {
+export default function PackingList({ packingList, setPackingList, isLoading, destination }: PackingListProps) {
   const { toast } = useToast();
   const [draggedItem, setDraggedItem] = React.useState<{ categoryId: string; item: PackingItem } | null>(null);
   const [showWeatherDialog, setShowWeatherDialog] = React.useState(false);
@@ -97,13 +98,11 @@ export default function PackingList({ packingList, setPackingList, isLoading }: 
     );
   }
 
-  const destination = document.querySelector<HTMLInputElement>('input[name="destination"]')?.value || 'your destination';
-
   return (
     <>
       <Card className="shadow-md">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="font-headline text-3xl">Your Packing List</CardTitle>
+          <CardTitle className="font-headline text-3xl">Your Packing List for {destination}</CardTitle>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => setShowWeatherDialog(true)}>
               <Wind className="mr-2" />

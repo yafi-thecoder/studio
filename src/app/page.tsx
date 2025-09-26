@@ -9,6 +9,7 @@ import PackingList from '@/components/packwise/packing-list';
 export default function Home() {
   const [packingList, setPackingList] = useState<PackingListType | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [destination, setDestination] = useState('');
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -20,6 +21,7 @@ export default function Home() {
               setPackingList={setPackingList}
               setIsLoading={setIsLoading}
               isLoading={isLoading}
+              setDestination={setDestination}
             />
           </div>
           <div className="col-span-1 md:col-span-8 lg:col-span-9">
@@ -27,6 +29,7 @@ export default function Home() {
               packingList={packingList}
               setPackingList={setPackingList}
               isLoading={isLoading}
+              destination={destination}
             />
           </div>
         </div>

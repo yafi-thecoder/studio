@@ -56,9 +56,10 @@ type TripFormProps = {
   setPackingList: (list: PackingList | null) => void;
   setIsLoading: (loading: boolean) => void;
   isLoading: boolean;
+  setDestination: (destination: string) => void;
 };
 
-export default function TripForm({ setPackingList, setIsLoading, isLoading }: TripFormProps) {
+export default function TripForm({ setPackingList, setIsLoading, isLoading, setDestination }: TripFormProps) {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -72,6 +73,7 @@ export default function TripForm({ setPackingList, setIsLoading, isLoading }: Tr
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     setPackingList(null);
+    setDestination(values.destination);
 
     const duration = differenceInDays(values.dates.to, values.dates.from) + 1;
 
