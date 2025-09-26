@@ -4,6 +4,7 @@ import { generatePackingList } from '@/ai/flows/generate-packing-list-from-histo
 import { suggestPackingAdjustmentsBasedOnWeather } from '@/ai/flows/suggest-packing-adjustments-based-on-weather';
 import { parsePackingList, stringifyPackingList } from '@/lib/utils';
 import type { PackingList } from './types';
+import { userData } from './user-data';
 
 interface TripDetails {
   destination: string;
@@ -16,9 +17,11 @@ export async function generateListAction(
   details: TripDetails
 ): Promise<{ data?: PackingList; error?: string }> {
   try {
-    // TODO: Replace with user data from Firestore
-    const packingHistory = "User often packs for various trip types, including business trips to major cities and beach vacations. Frequently packs a laptop, chargers, a formal outfit, and casual wear. For vacations, user includes swimwear, sunscreen, and a good book.";
-    const personalPreferences = "Prefers to travel light but efficiently. Values comfort and versatility in clothing. Needs a travel pillow for flights longer than 2 hours. Must have noise-cancelling headphones. Enjoys reading physical books.";
+    const { tripType } = details;
+    const selectedUserData =
+      userData[tripType as keyof typeof userData] || userData.other;
+
+    const { packingHistory, personalPreferences } = selectedUserData;
 
     const prompt = `Trip to ${details.destination} for a ${details.tripType} trip.
     ${details.duration ? `Duration: ${details.duration} days.` : ''}
