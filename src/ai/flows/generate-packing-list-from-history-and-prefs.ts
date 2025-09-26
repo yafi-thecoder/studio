@@ -34,14 +34,19 @@ const prompt = ai.definePrompt({
   output: {schema: GeneratePackingListOutputSchema},
   prompt: `You are a packing assistant that generates personalized packing lists based on user history and preferences, trip type, and destination.
   
-Return the list in Markdown format. Categories should be ### level headers. Items should be bullet points. Include quantities in parentheses, like (2).
+You MUST follow these rules for the output format:
+1.  The entire output must be a single Markdown block.
+2.  Each category must be a level 3 heading (e.g., \`### Clothing\`).
+3.  Each packing item must be a bullet point starting with a hyphen (e.g., \`- T-shirt (2)\`).
+4.  Quantities for each item must be in parentheses after the item name.
+5.  Do not include any text before the first category heading or after the last item.
 
 User Packing History: {{{packingHistory}}}
 Personal Preferences: {{{personalPreferences}}}
 Trip Type: {{{tripType}}}
 Destination: {{{destination}}}
 
-Generate a packing list:`,  
+Generate a packing list:`,
 });
 
 const generatePackingListFlow = ai.defineFlow(
