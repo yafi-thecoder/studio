@@ -45,11 +45,21 @@ const prompt = ai.definePrompt({
   output: {schema: SuggestPackingAdjustmentsBasedOnWeatherOutputSchema},
   prompt: `You are a packing assistant expert. Given the current packing list and weather forecast, suggest adjustments to the packing list.
 
-Current Packing List: {{{packingList}}}
+You MUST follow these rules for the output format:
+1.  The entire output must be a single Markdown block.
+2.  Each category must be a level 3 heading (e.g., \`### Clothing\`).
+3.  Each packing item must be a bullet point starting with a hyphen (e.g., \`- T-shirt (2)\`).
+4.  Quantities for each item must be in parentheses after the item name.
+5.  Do not include any text before the first category heading or after the last item.
+6.  The output must be a complete packing list, not just the changes.
+
+Current Packing List:
+{{{packingList}}}
+
 Destination: {{{destination}}}
 Weather Forecast: {{{weatherForecast}}}
 
-Adjusted Packing List:`,
+Respond with the full, adjusted packing list in the specified Markdown format.`,
 });
 
 const suggestPackingAdjustmentsBasedOnWeatherFlow = ai.defineFlow(
