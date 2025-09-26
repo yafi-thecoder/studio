@@ -12,15 +12,15 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GeneratePackingListInputSchema = z.object({
-  packingHistory: z.string().describe('The user\u0027s past packing history.'),
-  personalPreferences: z.string().describe('The user\u0027s personal packing preferences.'),
+  packingHistory: z.string().describe("The user's past packing history."),
+  personalPreferences: z.string().describe("The user's personal packing preferences."),
   tripType: z.string().describe('The type of trip the user is taking.'),
   destination: z.string().describe('The destination of the trip.'),
 });
 export type GeneratePackingListInput = z.infer<typeof GeneratePackingListInputSchema>;
 
 const GeneratePackingListOutputSchema = z.object({
-  packingList: z.string().describe('The generated packing list.'),
+  packingList: z.string().describe('The generated packing list in Markdown format.'),
 });
 export type GeneratePackingListOutput = z.infer<typeof GeneratePackingListOutputSchema>;
 
@@ -32,7 +32,16 @@ const prompt = ai.definePrompt({
   name: 'generatePackingListPrompt',
   input: {schema: GeneratePackingListInputSchema},
   output: {schema: GeneratePackingListOutputSchema},
-  prompt: `You are a packing assistant that generates personalized packing lists based on user history and preferences, trip type, and destination.\n\nUser Packing History: {{{packingHistory}}}\nPersonal Preferences: {{{personalPreferences}}}\nTrip Type: {{{tripType}}}\nDestination: {{{destination}}}\n\nGenerate a packing list:\n`,  
+  prompt: `You are a packing assistant that generates personalized packing lists based on user history and preferences, trip type, and destination.
+  
+Return the list in Markdown format. Categories should be ### level headers. Items should be bullet points. Include quantities in parentheses, like (2).
+
+User Packing History: {{{packingHistory}}}
+Personal Preferences: {{{personalPreferences}}}
+Trip Type: {{{tripType}}}
+Destination: {{{destination}}}
+
+Generate a packing list:`,  
 });
 
 const generatePackingListFlow = ai.defineFlow(

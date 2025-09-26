@@ -23,11 +23,7 @@ export async function generateListAction(
 
     const { packingHistory, personalPreferences } = selectedUserData;
 
-    const prompt = `Trip to ${details.destination} for a ${details.tripType} trip.
-    ${details.duration ? `Duration: ${details.duration} days.` : ''}
-    ${details.activities ? `Planned activities: ${details.activities}.` : ''}
-    Generate a packing list in markdown format, with categories as ### headers and items as bullet points. Include quantities in parentheses, like (2).`;
-    
+    // The prompt to the AI is now more detailed, incorporating the user data.
     const result = await generatePackingList({
       packingHistory,
       personalPreferences,
