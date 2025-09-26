@@ -1,4 +1,5 @@
 import { PackageCheck } from 'lucide-react';
+import { ThemeToggle } from './theme-toggle';
 
 export default function Header() {
   return (
@@ -11,6 +12,9 @@ export default function Header() {
               PackExpert
             </span>
           </a>
+        </div>
+        <div className="flex flex-1 items-center justify-end">
+            <ThemeToggle />
         </div>
       </div>
     </header>
